@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permesso di Lavoro - Ambienti Confinati</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            line-height: 1.3;
+            background: #f5f5f5;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border: 3px solid #c0392b;
+            padding: 8px;
+            margin-bottom: 10px;
+            background: #fff5f5;
+        }
+        
+        h1 {
+            color: #c0392b;
+            font-size: 16px;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            color: #e74c3c;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 6px;
+            margin: 8px 0;
+            text-align: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .section {
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            padding: 8px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            background: #c0392b;
+            color: white;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: -8px -8px 6px -8px;
+        }
+        
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        
+        .field-full {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            font-weight: bold;
+            font-size: 10px;
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 3px 5px;
+            border: 1px solid #bdc3c7;
+            border-radius: 3px;
+            font-size: 11px;
+            font-family: Arial, sans-serif;
+        }
+        
+        textarea {
+            min-height: 40px;
+            resize: vertical;
+        }
+        
+        .checkbox-inline {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 12px;
+            margin-bottom: 4px;
+        }
+        
+        input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            margin-right: 4px;
+            cursor: pointer;
+        }
+        
+        .checkbox-inline label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+            margin: 6px 0;
+        }
+        
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 4px;
+            text-align: left;
+        }
+        
+        th {
+            background: #ecf0f1;
+            font-weight: bold;
+        }
+        
+        td input {
+            width: 100%;
+            border: none;
+            padding: 2px;
+            font-size: 10px;
+        }
+        
+        .gas-table {
+            background: #e8f5e9;
+        }
+        
+        .signature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px dashed #95a5a6;
+            background: #fafafa;
+        }
+        
+        .signature-box {
+            font-size: 10px;
+        }
+        
+        .signature-box label {
+            color: #555;
+            margin-bottom: 3px;
+        }
+        
+        .signature-box input {
+            border-bottom: 1px solid #333;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-save {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: #229954;
+        }
+        
+        .btn-print {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background: #2980b9;
+        }
+        
+        .btn-reset {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background: #c0392b;
+        }
+        
+        .footer-note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 6px;
+            margin-top: 10px;
+            font-size: 9px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 10px;
+                max-width: 100%;
+            }
+            
+            .button-group {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            @page {
+                margin: 15mm;
+                size: A4;
+            }
+        }
+        
+        .risk-checks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+        
+        .dpi-checks {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PERMESSO DI LAVORO - ACCESSO AMBIENTE CONFINATO</h1>
+            <p class="subtitle">Autorizzazione ex art. 66 D.Lgs 81/08 e DPR 177/2011</p>
+        </div>
+        
+        <div class="warning-box">
+            ⚠️ ATTENZIONE: Nessun operatore può accedere senza questa autorizzazione firmata | Validità: solo per la data e l'orario indicati
+        </div>
+        
+        <!-- SEZIONE 1 -->
+        <div class="section">
+            <div class="section-title">1. IDENTIFICAZIONE AMBIENTE E LAVORI</div>
+            <div class="field-row">
+                <div>
+                    <label>Azienda/Committente:</label>
+                    <input type="text" id="azienda">
+                </div>
+                <div>
+                    <label>Indirizzo cantiere/sito:</label>
+                    <input type="text" id="indirizzo">
+                </div>
+            </div>
+            <div style="margin: 6px 0;">
+                <label>Tipo di ambiente confinato:</label>
+                <div style="margin-top: 4px;">
+                    <label class="checkbox-inline"><input type="checkbox"> Silos</label>
+                    <label class="checkbox-inline"><input type="checkbox"> Cisterna</label>
+                    <label class="checkbox-inline"><input type="checkbox"> Vasca</label>
+                    <label class="checkbox-inline"><input type="checkbox"> Fossa liquami</label>
+                    <label class="checkbox-inline"><input type="checkbox"> Condotto</label>
+                    <label class="checkbox-inline"><input type="checkbox"> Altro: <input type="text" style="width: 100px; display: inline;"></label>
+                </div>
+            </div>
+            <div class="field-full">
+                <label>Descrizione dettagliata ambiente (dimensioni, vie accesso/uscita, ultima pulizia, materiali):</label>
+                <textarea id="descrizione"></textarea>
+            </div>
+            <div class="field-full">
+                <label>Lavori da eseguire:</label>
+                <textarea id="lavori"></textarea>
+            </div>
+            <div class="field-row">
+                <div>
+                    <label>Data intervento:</label>
+                    <input type="date" id="data">
+                </div>
+                <div>
+                    <label>Orario inizio autorizzato:</label>
+                    <input type="time" id="orario-inizio">
+                </div>
+            </div>
+            <div class="field-row">
+                <div>
+                    <label>Orario fine previsto:</label>
+                    <input type="time" id="orario-fine">
+                </div>
+                <div>
+                    <label>Durata massima permanenza:</label>
+                    <input type="text" id="durata" placeholder="es: 2 ore">
+                </div>
+            </div>
+        </div>
+        
+        <!-- SEZIONE 2 -->
+        <div class="section">
+            <div class="section-title">2. IDENTIFICAZIONE OPERATORI AUTORIZZATI</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome e Cognome</th>
+                        <th>Qualifica</th>
+                        <th>Form. art.66</th>
+                        <th>Idoneità sanit.</th>
+                        <th>Firma</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td style="text-align:center;"><label class="checkbox-inline"><input type="checkbox"> Sì</label></td>
+                        <td style="text-align:center;"><label class="checkbox-inline"><input type="checkbox"> Sì</label></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td style="text-align:center;"><label class="checkbox-inline"><input type="checkbox"> Sì</label></td>
+                        <td style="text-align:center;"><label class="checkbox-inline"><input type="checkbox"> Sì</label></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td style="text-align:center;"><label class="checkbox-inline"><input type="checkbox"> Sì</label></td>
+                        <td style="text-align:center;"><label class="checkbox-inline"><input type="checkbox"> Sì</label></td>
+                        <td><input type="text"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <label>N° massimo operatori contemporanei: <input type="number" style="width: 60px; display: inline;" min="1"></label>
+        </div>
+        
+        <!-- SEZIONE 3 -->
+        <div class="section">
+            <div class="section-title">3. VALUTAZIONE PRELIMINARE DEI RISCHI</div>
+            <label style="margin-bottom: 4px;">Rischi identificati:</label>
+            <div class="risk-checks">
+                <label class="checkbox-inline"><input type="checkbox"> Carenza O₂ (<19,5%)</label>
+                <label class="checkbox-inline"><input type="checkbox"> Gas tossici</label>
+                <label class="checkbox-inline"><input type="checkbox"> Gas esplosivi</label>
+                <label class="checkbox-inline"><input type="checkbox"> Seppellimento</label>
+                <label class="checkbox-inline"><input type="checkbox"> Caduta dall'alto</label>
+                <label class="checkbox-inline"><input type="checkbox"> Microclima sfav.</label>
+                <label class="checkbox-inline"><input type="checkbox"> Altro: <input type="text" style="width:80px;display:inline;"></label>
+            </div>
+            <div style="margin-top:6px;">
+                <label class="checkbox-inline"><input type="checkbox"> Valutazione rischi specifica allegata</label>
+                <label class="checkbox-inline"><input type="checkbox"> Procedure operative allegate</label>
+            </div>
+        </div>
+        
+        <!-- SEZIONE 4 -->
+        <div class="section">
+            <div class="section-title">4. MISURAZIONI ATMOSFERA (OBBLIGATORIE)</div>
+            <div class="field-row">
+                <div>
+                    <label>Data e ora misurazione:</label>
+                    <input type="datetime-local" id="data-mis">
+                </div>
+                <div>
+                    <label>Strumento utilizzato (marca/modello):</label>
+                    <input type="text" id="strumento">
+                </div>
+            </div>
+            <div class="field-row">
+                <div>
+                    <label>N° certificazione/calibrazione:</label>
+                    <input type="text" id="cert">
+                </div>
+                <div>
+                    <label>Scadenza certificazione:</label>
+                    <input type="date" id="scad-cert">
+                </div>
+            </div>
+            <table class="gas-table">
+                <thead>
+                    <tr>
+                        <th>Gas</th>
+                        <th>Valore rilevato</th>
+                        <th>Range sicuro</th>
+                        <th>Esito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ossigeno (O₂)</strong></td>
+                        <td><input type="text" placeholder="%"></td>
+                        <td>19,5% - 23,5%</td>
+                        <td><label class="checkbox-inline"><input type="checkbox"> OK</label> <label class="checkbox-inline"><input type="checkbox"> NON OK</label></td>
+                    </tr>
+                    <tr>
+                        <td><strong>H₂S</strong></td>
+                        <td><input type="text" placeholder="ppm"></td>
+                        <td>< 10 ppm</td>
+                        <td><label class="checkbox-inline"><input type="checkbox"> OK</label> <label class="checkbox-inline"><input type="checkbox"> NON OK</label></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CO</strong></td>
+                        <td><input type="text" placeholder="ppm"></td>
+                        <td>< 35 ppm</td>
+                        <td><label class="checkbox-inline"><input type="checkbox"> OK</label> <label class="checkbox-inline"><input type="checkbox"> NON OK</label></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CO₂</strong></td>
+                        <td><input type="text" placeholder="ppm"></td>
+                        <td>< 5000 ppm</td>
+                        <td><label class="checkbox-inline"><input type="checkbox"> OK</label> <label class="checkbox-inline"><input type="checkbox"> NON OK</label></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gas comb. (LEL)</strong></td>
+                        <td><input type="text" placeholder="%"></td>
+                        <td>< 10% LEL</td>
+                        <td><label class="checkbox-inline"><input type="checkbox"> OK</label> <label class="checkbox-inline"><input type="checkbox"> NON OK</label></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top:6px;">
+                <strong>Esito complessivo:</strong>
+                <label class="checkbox-inline"><input type="checkbox"> AMBIENTE SICURO</label>
+                <label class="checkbox-inline"><input type="checkbox"> AMBIENTE NON SICURO</label>
+            </div>
+            <label>Note:</label>
+            <textarea rows="2"></textarea>
+        </div>
+        
+        <!-- SEZIONE 5 -->
+        <div class="section">
+            <div class="section-title">5. VENTILAZIONE E BONIFICA</div>
+            <label class="checkbox-inline"><input type="checkbox"> Ventilazione naturale sufficiente</label>
+            <label class="checkbox-inline"><input type="checkbox"> Ventilazione forzata attivata</label>
+            <label class="checkbox-inline"><input type="checkbox"> Bonifica preliminare effettuata</label>
+            <label class="checkbox-inline"><input type="checkbox"> Verifica assenza residui pericolosi</label>
+            <div class="field-row" style="margin-top:6px;">
+                <div>
+                    <label>Portata ventilazione (m³/h):</label>
+                    <input type="text">
+                </div>
+                <div>
+                    <label class="checkbox-inline"><input type="checkbox"> Ventilazione mantenuta attiva durante intervento</label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SEZIONE 6 -->
+        <div class="section">
+            <div class="section-title">6. DISPOSITIVI DI PROTEZIONE INDIVIDUALE (DPI)</div>
+            <div class="dpi-checks">
+                <label class="checkbox-inline"><input type="checkbox"> Imbracatura (EN 361)</label>
+                <label class="checkbox-inline"><input type="checkbox"> Sistema recupero</label>
+                <label class="checkbox-inline"><input type="checkbox"> APVR/respiratore</label>
+                <label class="checkbox-inline"><input type="checkbox"> Rilevatore multigas portatile</label>
+                <label class="checkbox-inline"><input type="checkbox"> Casco</label>
+                <label class="checkbox-inline"><input type="checkbox"> Guanti</label>
+                <label class="checkbox-inline"><input type="checkbox"> Calzature antinf.</label>
+                <label class="checkbox-inline"><input type="checkbox"> Tuta protezione</label>
+            </div>
+            <div style="margin-top:6px;">
+                <label>Altro: <input type="text" style="width:300px;display:inline;"></label>
+            </div>
+            <label class="checkbox-inline"><input type="checkbox"> Verifica funzionamento DPI effettuata</label>
+        </div>
+        
+        <!-- SEZIONE 7 -->
+        <div class="section">
+            <div class="section-title">7. SORVEGLIANZA E COMUNICAZIONI</div>
+            <div class="field-row">
+                <div>
+                    <label>Supervisore esterno (preposto):</label>
+                    <input type="text">
+                </div>
+                <div>
+                    <label>Qualifica:</label>
+                    <input type="text">
+                </div>
+            </div>
+            <div style="margin:6px 0;">
+                <label class="checkbox-inline"><input type="checkbox"> Esperienza triennale ambienti confinati</label>
+                <label class="checkbox-inline"><input type="checkbox"> Formazione specifica</label>
+            </div>
+            <div style="margin:6px 0;">
+                <strong>Sistema comunicazione:</strong>
+                <label class="checkbox-inline"><input type="checkbox"> Radio (canale: <input type="text" style="width:50px;display:inline;">)</label>
+                <label class="checkbox-inline"><input type="checkbox"> Corda segnaletica</label>
+                <label class="checkbox-inline"><input type="checkbox"> Contatto visivo</label>
+                <label class="checkbox-inline"><input type="checkbox"> Altro: <input type="text" style="width:80px;display:inline;"></label>
+            </div>
+            <div>
+                <strong>Il supervisore:</strong>
+                <label class="checkbox-inline"><input type="checkbox"> Rimane esterno per tutta durata</label>
+                <label class="checkbox-inline"><input type="checkbox"> Mantiene comunicazioni costanti</label>
+                <label class="checkbox-inline"><input type="checkbox"> Pronto attivare emergenza</label>
+            </div>
+        </div>
+        
+        <!-- SEZIONE 8 -->
+        <div class="section">
+            <div class="section-title">8. PIANO DI EMERGENZA</div>
+            <label class="checkbox-inline"><input type="checkbox"> Procedura emergenza scritta disponibile</label>
+            <label class="checkbox-inline"><input type="checkbox"> Kit primo soccorso presente</label>
+            <label class="checkbox-inline"><input type="checkbox"> Squadra recupero identificata</label>
+            <label class="checkbox-inline"><input type="checkbox"> Prova evacuazione effettuata</label>
+            <div class="field-row" style="margin-top:6px;">
+                <div>
+                    <label>Responsabile squadra recupero:</label>
+                    <input type="text">
+                </div>
+                <div>
+                    <label>Numero interno emergenza:</label>
+                    <input type="text">
+                </div>
+            </div>
+            <div style="margin-top:4px;font-weight:bold;font-size:10px;">
+                Numeri emergenza: 118 (Sanitaria) | 115 (VVF)
+            </div>
+        </div>
+        
+        <!-- SEZIONE 9 -->
+        <div class="section">
+            <div class="section-title">9. BRIEFING PRE-INTERVENTO</div>
+            <div class="field-row">
+                <div>
+                    <label>Data briefing:</label>
+                    <input type="date">
+                </div>
+                <div>
+                    <label>Ora briefing:</label>
+                    <input type="time">
+                </div>
+            </div>
+            <div style="margin:6px 0;">
+                <strong>Argomenti trattati:</strong>
+                <label class="checkbox-inline"><input type="checkbox"> Descrizione attività</label>
+                <label class="checkbox-inline"><input type="checkbox"> Rischi specifici</label>
+                <label class="checkbox-inline"><input type="checkbox"> Ruoli e responsabilità</label>
+                <label class="checkbox-inline"><input type="checkbox"> Procedure emergenza</label>
+                <label class="checkbox-inline"><input type="checkbox"> Verifica DPI</label>
+                <label class="checkbox-inline"><input type="checkbox"> Comunicazioni</label>
+            </div>
+            <label>Partecipanti briefing:</label>
+            <textarea rows="2"></textarea>
+        </div>
+        
+        <!-- SEZIONE 10 -->
+        <div class="section">
+            <div class="section-title">10. VERIFICHE FINALI PRE-ACCESSO</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <label class="checkbox-inline"><input type="checkbox"> Permesso compilato</label>
+                <label class="checkbox-inline"><input type="checkbox"> Misurazioni conformi</label>
+                <label class="checkbox-inline"><input type="checkbox"> DPI verificati</label>
+                <label class="checkbox-inline"><input type="checkbox"> Sistema recupero testato</label>
+                <label class="checkbox-inline"><input type="checkbox"> Ventilazione attiva</label>
+                <label class="checkbox-inline"><input type="checkbox"> Supervisore posizionato</label>
+                <label class="checkbox-inline"><input type="checkbox"> Comunicazioni testate</label>
+                <label class="checkbox-inline"><input type="checkbox"> Numeri emergenza disponibili</label>
+                <label class="checkbox-inline"><input type="checkbox"> Personale informato/addestrato</label>
+            </div>
+        </div>
+        
+        <!-- SEZIONE 11 -->
+        <div class="section">
+            <div class="section-title">11. AUTORIZZAZIONI E FIRME</div>
+            <div style="background:#fff9e6;padding:6px;margin-bottom:8px;font-size:10px;">
+                <strong>DICHIARAZIONE DI CONFORMITÀ</strong><br>
+                Il sottoscritto dichiara che: verificati requisiti sicurezza, misurazioni conformi, formazione art.66, DPI disponibili, briefing effettuato, piano emergenza operativo.
+            </div>
+            
+            <div class="signature-row">
+                <div class="signature-box">
+                    <label>RESPONSABILE INTERVENTO/PREPOSTO</label>
+                    <input type="text" placeholder="Nome e Cognome">
+                    <label class="checkbox-inline"><input type="checkbox"> Esperienza triennale</label>
+                    <input type="text" placeholder="Firma">
+                    <input type="datetime-local">
+                </div>
+                <div class="signature-box">
+                    <label>RAPPRESENTANTE DL COMMITTENTE (se appl.)</label>
+                    <input type="text" placeholder="Nome e Cognome">
+                    <br><br>
+                    <input type="text" placeholder="Firma">
+                    <input type="datetime-local">
+                </div>
+            </div>
+            
+            <div class="signature-row">
+                <div class="signature-box">
+                    <label><strong>DATORE DI LAVORO (o delegato)</strong></label>
+                    <label style="color:#c0392b;">✓ AUTORIZZAZIONE FORMALE ACCESSO</label>
+                    <input type="text" placeholder="Nome e Cognome">
+                    <input type="text" placeholder="Firma">
+                    <input type="datetime-local">
+                </div>
+                <div class="signature-box">
+                    <label>RSPP (presa visione)</label>
+                    <input type="text" placeholder="Nome e Cognome">
+                    <br><br>
+                    <input type="text" placeholder="Firma">
+                    <input type="datetime-local">
+                </div>
+            </div>
+        </div>
+        
+        <!-- SEZIONE 12 -->
+        <div class="section">
+            <div class="section-title">12. OPERATORI - PRESA VISIONE E ACCETTAZIONE</div>
+            <p style="font-size:9px;margin-bottom:4px;">Dichiaro di aver partecipato al briefing, compreso rischi e procedure, possesso formazione specifica, accetto condizioni operative.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome Operatore</th>
+                        <th>Firma</th>
+                        <th>Orario Ingresso</th>
+                        <th>Orario Uscita</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td></tr>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td></tr>
+                    <tr><td><input type="text"></td><td><input type="text"></td><td><input type="time"></td><td><input type="time"></td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- SEZIONE 13 -->
+        <div class="section">
+            <div class="section-title">13. INTERRUZIONE E RIPRESA LAVORI</div>
+            <p style="font-size:9px;margin-bottom:4px;"><strong>In caso interruzione > 15 minuti, alla ripresa è obbligatorio:</strong> Ripetere misurazioni atmosfera, verificare ventilazione, verificare DPI, nuova autorizzazione firmata</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Orario stop</th>
+                        <th>Orario ripresa</th>
+                        <th>Nuova autor.</th>
+                        <th>Firma Responsabile</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td><input type="time"></td><td><input type="time"></td><td><label class="checkbox-inline"><input type="checkbox"></label></td><td><input type="text"></td></tr>
+                    <tr><td>2</td><td><input type="time"></td><td><input type="time"></td><td><label class="checkbox-inline"><input type="checkbox"></label></td><td><input type="text"></td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- SEZIONE 14 -->
+        <div class="section">
+            <div class="section-title">14. CHIUSURA INTERVENTO</div>
+            <div class="field-row">
+                <div>
+                    <label>Orario effettivo conclusione:</label>
+                    <input type="time">
+                </div>
+                <div>
+                    <label class="checkbox-inline"><input type="checkbox"> Tutti operatori usciti</label>
+                    <label class="checkbox-inline"><input type="checkbox"> Ambiente ripristinato</label>
+                </div>
+            </div>
+            <label>Anomalie o criticità rilevate:</label>
+            <textarea rows="2"></textarea>
+            <div class="signature-row">
+                <div class="signature-box">
+                    <label>FIRMA CHIUSURA INTERVENTO</label>
+                    <input type="text" placeholder="Nome e Firma">
+                    <input type="datetime-local">
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-note">
+            ⚠️ VALIDITÀ PERMESSO: valido esclusivamente per data, orario e operatori indicati. Qualsiasi modifica richiede nuova autorizzazione.<br>
+            CONSERVAZIONE: documento da conservare per almeno 5 anni agli atti aziendali (prova corretta applicazione procedure sicurezza).
+        </div>
+        
+        <div class="button-group">
+            <button class="btn-save" onclick="salvaPermesso()">💾 Salva Dati</button>
+            <button class="btn-print" onclick="window.print()">🖨️ Stampa</button>
+            <button class="btn-reset" onclick="resetForm()">🔄 Reset</button>
+        </div>
+    </div>
+    
+    <script>
+        // Imposta data odierna
+        document.getElementById('data').valueAsDate = new Date();
+        
+        function salvaPermesso() {
+            const data = {
+                azienda: document.getElementById('azienda').value,
+                indirizzo: document.getElementById('indirizzo').value,
+                descrizione: document.getElementById('descrizione').value,
+                lavori: document.getElementById('lavori').value,
+                data: document.getElementById('data').value,
+                orarioInizio: document.getElementById('orario-inizio').value,
+                orarioFine: document.getElementById('orario-fine').value,
+                durata: document.getElementById('durata').value,
+                strumento: document.getElementById('strumento').value,
+                cert: document.getElementById('cert').value
+            };
+            
+            localStorage.setItem('permesso_lavoro_confinati', JSON.stringify(data));
+            alert('✅ Permesso salvato con successo!');
+        }
+        
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('permesso_lavoro_confinati');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('azienda').value = data.azienda || '';
+                document.getElementById('indirizzo').value = data.indirizzo || '';
+                document.getElementById('descrizione').value = data.descrizione || '';
+                document.getElementById('lavori').value = data.lavori || '';
+                document.getElementById('data').value = data.data || '';
+                document.getElementById('orario-inizio').value = data.orarioInizio || '';
+                document.getElementById('orario-fine').value = data.orarioFine || '';
+                document.getElementById('durata').value = data.durata || '';
+                document.getElementById('strumento').value = data.strumento || '';
+                document.getElementById('cert').value = data.cert || '';
+            }
+        });
+        
+        function resetForm() {
+            if (confirm('⚠️ Vuoi davvero cancellare tutti i dati? Questa operazione non può essere annullata.')) {
+                localStorage.removeItem('permesso_lavoro_confinati');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
